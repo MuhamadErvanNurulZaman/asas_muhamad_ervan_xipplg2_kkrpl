@@ -1,15 +1,36 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
-Route::get('/', function () {
-    return view('dashboard');
-})->name('dashboard');
+// Route khusus tamu (belum login)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])
+        ->name('login');
 
-Route::get('/', function () {
-    return view('data_guru');
-})->name('data_guru');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('proses_login');
+});
 
-Route::get('/', function () {
-    return view('about');
-})->name('about');
+// Route yang diproteksi middleware auth
+Route::middleware('auth')->group(function () {
+
+    // Halaman Dashboard
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    // Halaman Data Guru
+    Route::get('/data_guru', function () {
+        return view('data_guru');
+    })->name('data_guru');
+
+    // Halaman About
+    Route::get('/about', function () {
+        return view('about');
+    })->name('about');
+
+    // Proses Logout
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});

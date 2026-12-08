@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -287,16 +286,27 @@
     <header>
         <div class="logo">
             <img
-                src="c:\Users\user\Downloads\rpl.DLuERAsp (1).png"
+                src="<?php echo e(asset('images/logorpl.png')); ?>"
                 alt="Logo PPLG"
             >
             <span>PPLG</span>
         </div>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="data_guru.html" class="active">Data Guru</a>
-            <a href="about.html">About</a>
+           <a href="<?php echo e(route('dashboard')); ?>"
+   class="<?php echo e(request()->routeIs('dashboard') ? 'active' : ''); ?>">
+    Dashboard
+</a>
+
+<a href="<?php echo e(route('data_guru')); ?>"
+   class="<?php echo e(request()->routeIs('data_guru') ? 'active' : ''); ?>">
+    Data Guru
+</a>
+
+<a href="<?php echo e(route('about')); ?>"
+   class="<?php echo e(request()->routeIs('about') ? 'active' : ''); ?>">
+    About
+</a>
         </nav>
     </header>
 
@@ -311,11 +321,11 @@
         <!-- GURU 1 -->
         <div class="kartu-guru">
             <img
-                src="c:\Users\user\Downloads\Faceless Teacher Avatar in Blue Circle (1).png"
+                src="<?php echo e(asset('images/logolaki.png')); ?>"
                 alt="Foto Bintang"
                 class="foto-guru"
             >
-            <h3>BINTANG</h3>
+            <h3>BINTANG ANUGRAHING WIDHI</h3>
             <p class="nip">NIP : 198504122010011001</p>
             <a href="#" class="mapel">KK</a>
         </div>
@@ -323,11 +333,11 @@
         <!-- GURU 2 -->
         <div class="kartu-guru">
             <img
-                src="c:\Users\user\Downloads\Faceless Teacher Avatar in Blue Circle (1).png"
+                src="<?php echo e(asset('images/logolaki.png')); ?>"
                 alt="Foto Andi"
                 class="foto-guru"
             >
-            <h3>ANDI</h3>
+            <h3>ANDI MOH PERMADI</h3>
             <p class="nip">NIP : 198504122010011002</p>
             <a href="#" class="mapel">KK</a>
         </div>
@@ -335,7 +345,7 @@
         <!-- GURU 3 -->
         <div class="kartu-guru">
             <img
-                src="c:\Users\user\Downloads\Faceless Teacher Avatar in Blue Circle (1).png"
+                src="<?php echo e(asset('images/logolaki.png')); ?>"
                 alt="Foto Deni Maulana"
                 class="foto-guru"
             >
@@ -347,11 +357,11 @@
         <!-- GURU 4 -->
         <div class="kartu-guru">
             <img
-                src="c:\Users\user\Downloads\Gemini_Generated_Image_p68y1hp68y1hp68y.png"
+                src="<?php echo e(asset('images/logocewe.png')); ?>"
                 alt="Foto Lisye Diana"
                 class="foto-guru"
             >
-            <h3>Lisye Diana</h3>
+            <h3>LISYE DIANA INGGRIANI</h3>
             <p class="nip">NIP : 198504122010011004</p>
             <a href="#" class="mapel">ANDROID</a>
         </div>
@@ -359,7 +369,7 @@
         <!-- GURU 5 -->
         <div class="kartu-guru">
             <img
-                src="c:\Users\user\Downloads\Gemini_Generated_Image_p68y1hp68y1hp68y.png"
+                src="<?php echo e(asset('images/logocewe.png')); ?>"
                 alt="Foto Suminar"
                 class="foto-guru"
             >
@@ -371,5 +381,4 @@
     </section>
 
 </body>
-</html>
-<?php /**PATH C:\laragon\www\laravel_asa_muhamad_ervan_xipplg2_kkrpl\resources\views/data_guru.blade.php ENDPATH**/ ?>
+</html><?php /**PATH C:\laragon\www\laravel_asa_muhamad_ervan_xipplg2_kkrpl\resources\views/data_guru.blade.php ENDPATH**/ ?>

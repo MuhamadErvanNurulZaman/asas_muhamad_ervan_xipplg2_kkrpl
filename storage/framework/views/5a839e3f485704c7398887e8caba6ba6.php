@@ -318,18 +318,31 @@
     <header>
         <div class="logo">
             <img
-                src="resources/views/foto/rpl.DLuERAsp (1).png"
+                src="<?php echo e(asset('images/logorpl.png')); ?>"
                 alt="Logo PPLG"
                 class="logo-icon"
             >
             <span>PPLG</span>
         </div>
 
-        <nav>
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="data_guru.html">Data Guru</a>
-            <a href="about.html">About</a>
-        </nav>
+        
+<nav>
+    <a href="<?php echo e(route('dashboard')); ?>"
+   class="<?php echo e(request()->routeIs('dashboard') ? 'active' : ''); ?>">
+    Dashboard
+</a>
+
+<a href="<?php echo e(route('data_guru')); ?>"
+   class="<?php echo e(request()->routeIs('data_guru') ? 'active' : ''); ?>">
+    Data Guru
+</a>
+
+<a href="<?php echo e(route('about')); ?>"
+   class="<?php echo e(request()->routeIs('about') ? 'active' : ''); ?>">
+    About
+</a>
+</nav>
+
     </header>
 
     <!-- BANNER -->

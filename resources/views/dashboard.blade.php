@@ -318,18 +318,31 @@
     <header>
         <div class="logo">
             <img
-                src="resources/views/foto/rpl.DLuERAsp (1).png"
+                src="{{ asset('images/logorpl.png') }}"
                 alt="Logo PPLG"
                 class="logo-icon"
             >
             <span>PPLG</span>
         </div>
 
-        <nav>
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="data_guru.html">Data Guru</a>
-            <a href="about.html">About</a>
-        </nav>
+        
+<nav>
+    <a href="{{ route('dashboard') }}"
+   class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+    Dashboard
+</a>
+
+<a href="{{ route('data_guru') }}"
+   class="{{ request()->routeIs('data_guru') ? 'active' : '' }}">
+    Data Guru
+</a>
+
+<a href="{{ route('about') }}"
+   class="{{ request()->routeIs('about') ? 'active' : '' }}">
+    About
+</a>
+</nav>
+
     </header>
 
     <!-- BANNER -->

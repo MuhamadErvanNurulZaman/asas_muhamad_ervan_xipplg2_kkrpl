@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -63,6 +62,29 @@
         nav a.active,
         nav a:hover {
             color: #00b9c9;
+        }
+
+        /* TAMBAHAN TOMBOL LOGOUT */
+        .logout-form {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        .btn-logout {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #c62828;
         }
 
         /* KONTEN PROFIL */
@@ -241,6 +263,12 @@
                 font-size: 10px;
             }
 
+            /* TAMBAHAN RESPONSIF TOMBOL LOGOUT */
+            .btn-logout {
+                padding: 6px 8px;
+                font-size: 10px;
+            }
+
             main {
                 min-height: calc(100vh - 50px);
                 padding: 60px 10px 50px;
@@ -305,17 +333,37 @@
     <header>
         <div class="logo">
             <img
-                src="c:\Users\user\Downloads\rpl.DLuERAsp (1).png"
+                src="<?php echo e(asset('images/logorpl.png')); ?>"
                 alt="Logo PPLG"
             >
             <span>PPLG</span>
         </div>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="data_guru.html">Data Guru</a>
-            <a href="about.html" class="active">About</a>
+<a href="<?php echo e(route('dashboard')); ?>"
+    class="<?php echo e(request()->routeIs('dashboard') ? 'active' : ''); ?>">
+     Dashboard
+</a>
+
+<a href="<?php echo e(route('data_guru')); ?>"
+   class="<?php echo e(request()->routeIs('data_guru') ? 'active' : ''); ?>">
+     Data Guru
+</a>
+
+<a href="<?php echo e(route('about')); ?>"
+   class="<?php echo e(request()->routeIs('about') ? 'active' : ''); ?>">
+     About
+</a>
+
+            <!-- TOMBOL LOGOUT -->
+            <form action="<?php echo e(route('logout')); ?>" method="POST" class="logout-form">
+                <?php echo csrf_field(); ?>
+                <button type="submit" class="btn-logout">
+                    Logout
+                </button>
+            </form>
         </nav>
+
     </header>
 
     <!-- KONTEN PROFIL -->
@@ -325,7 +373,7 @@
         <section class="profile-container">
 
             <img
-                src="c:\Users\user\Downloads\Faceless Teacher Avatar in Blue Circle (1).png"
+                src="<?php echo e(asset('images/logolaki.png')); ?>"
                 alt="Foto Profil"
                 class="profile-photo"
             >
@@ -371,4 +419,4 @@
 
 </body>
 </html>
-<?php /**PATH C:\laragon\www\laravel_asa_muhamad_ervan_xipplg2_kkrpl\resources\views/about.blade.php ENDPATH**/ ?>
+```<?php /**PATH C:\laragon\www\laravel_asa_muhamad_ervan_xipplg2_kkrpl\resources\views/about.blade.php ENDPATH**/ ?>
