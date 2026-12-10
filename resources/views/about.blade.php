@@ -373,7 +373,7 @@
         <section class="profile-container">
 
             <img
-                src="{{ asset('images/logolaki.png') }}"
+                src="{{ asset('images/siswa.png') }}"
                 alt="Foto Profil"
                 class="profile-photo"
             >

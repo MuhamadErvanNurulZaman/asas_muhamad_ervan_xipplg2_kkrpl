@@ -373,7 +373,7 @@
         <section class="profile-container">
 
             <img
-                src="<?php echo e(asset('images/logolaki.png')); ?>"
+                src="<?php echo e(asset('images/siswa.png')); ?>"
                 alt="Foto Profil"
                 class="profile-photo"
             >
